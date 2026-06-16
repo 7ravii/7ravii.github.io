@@ -76,6 +76,7 @@ nav:
   - Projects:
       - Overview: projects/index.md
       - "Who Gets to Stay Cool?": projects/cooling-deficit.md
+      - "Heat Risk Index — Shahjahanpur": projects/shahjahanpur-heat-risk.md
       - "Caste, Space, and Green": projects/caste-green.md
       - "Dilli Dehat Project": projects/dilli-dehat.md
 
