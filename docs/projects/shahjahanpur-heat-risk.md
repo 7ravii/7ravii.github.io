@@ -138,7 +138,7 @@ The spatial distribution of heat risk in Shahjahanpur City is not random — it 
 ## Limitations
 
 !!! warning "Data constraints"
-    The demographic layer relied on **modelled proxies** rather than actual population enumeration — local ward-level population data was unavailable at the time of analysis. The physical exposure surface is robust, but weighting by human concentration carries uncertainty. The full analysis was completed in approximately **three months** without a permanent field presence. With Census 2027 enumeration now underway, future iterations can replace modelled estimates with actual enumeration data, sharpening targeted interventions considerably.
+    The demographic layer relied on **modelled proxies** rather than actual population enumeration — local ward-level population data was unavailable at the time of analysis. The physical exposure surface is robust, but weighting by human concentration carries uncertainty. The full analysis was completed in approximately **three months**. With Census 2027 enumeration now underway, future iterations can replace modelled estimates with actual enumeration data, sharpening targeted interventions considerably.
 
 ---
 
