@@ -85,13 +85,15 @@ Seven distinct high-risk zones were identified through spatial analysis of the H
 
 ## Visual Summary
 
-<iframe 
-  src="../../assets/shahjahanpur-poster-standalone.html" 
-  width="100%" 
-  height="950px" 
-  style="border: none; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);"
-  loading="lazy">
-</iframe>
+<div style="overflow-x: auto; width: 100%;">
+  <iframe 
+    src="../../assets/shahjahanpur-poster-standalone.html" 
+    width="1190" 
+    height="950" 
+    style="border: none; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); display: block;"
+    loading="lazy">
+  </iframe>
+</div>
 
 ---
 
