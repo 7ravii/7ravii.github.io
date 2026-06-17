@@ -2,7 +2,7 @@
 
 **A composite GIS analysis mapping thermal stress and demographic concentration across the Municipal Corporation**
 
-Chapter 2 · PhD Thesis, CSRD, Jawaharlal Nehru University · 2025
+Chapter 2
 
 ---
 
@@ -82,6 +82,16 @@ The Heat Risk Index integrates physical exposure indicators with demographic pro
 </figure>
 
 Seven distinct high-risk zones were identified through spatial analysis of the Heat Risk Index surface. Zones 5 and 7 — in the dense south-central urban area — are the most critical, with peak composite risk scores (0.39–0.52) and the highest density of informal outdoor workers.
+
+## Visual Summary
+
+<iframe 
+  src="../assets/shahjahanpur-poster-standalone.html" 
+  width="100%" 
+  height="950px" 
+  style="border: none; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);"
+  loading="lazy">
+</iframe>
 
 ---
 
