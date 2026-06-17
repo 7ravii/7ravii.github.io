@@ -2,13 +2,12 @@
 
 **A composite GIS analysis mapping thermal stress and demographic concentration across the Municipal Corporation**
 ---
-
 ## Policy Impact
 
 !!! success "Recognised by UPSDMA"
     The [Shahjahanpur City Heat Action Plan 2026](https://lnkd.in/gNmcQV4y) has been recognised by UPSDMA as **one of two benchmark CHAPs in Uttar Pradesh**, with other districts directed to model their revisions on it.
 
-    I contributed the spatial analysis — a composite Heat Risk Index combining physical exposure indicators and demographic proxies to identify where thermal stress and human concentration overlap — and advised on intervention locations *to ensure resources reach those who need them most*.
+    I contributed the spatial analysis — a composite Heat Risk Index combining physical exposure indicators and demographic proxies to identify where thermal stress and human concentration overlap — and advised on intervention locations **to ensure resources reach those who need them most**
 
 ---
 
