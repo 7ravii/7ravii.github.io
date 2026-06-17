@@ -148,4 +148,4 @@ The spatial distribution of heat risk in Shahjahanpur City is not random — it 
 
 **Tools:** QGIS · Google Earth Engine · Landsat 8/9 · GHSL · Raster Analysis
 
-**Status:** Chapter 2, PhD Thesis · CSRD, JNU · 2025 → Contributed to Shahjahanpur City Heat Action Plan 2026
+**Status:** Chapter 2, Contributed to Shahjahanpur City Heat Action Plan 2026
