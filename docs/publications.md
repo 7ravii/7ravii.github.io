@@ -13,6 +13,11 @@
 **Singh, R.** (2026). Geospatial Heat Risk Assessment and Spatial Analysis [Chapter 2, Technical Expert]. In *Shahjahanpur City Heat Action Plan: A Heatwave Management Guide for 2026*. District Disaster Management Authority, Shahjahanpur, Uttar Pradesh. [shahjahanpur.nic.in/dmp/](https://shahjahanpur.nic.in/dmp/)
 
 ---
+---
+
+## Blog Posts and Public Writing
+
+**Singh, R.** (2026). Under the bridge, out of place. *RSA Blog*, Regional Studies Association. [https://www.regionalstudies.org/rsa-blog/2026-blog-under-the-bridge-out-of-place/](https://www.regionalstudies.org/rsa-blog/2026-blog-under-the-bridge-out-of-place/)
 
 ## Conference Presentations
 
