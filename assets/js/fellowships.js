@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [13.0056, 77.5809],
-            cc: "in", label: "Urban Fellowship, IIHS", year: "2018–19", side: "R",
+            cc: "in", label: "IIHS, Bangalore", year: "", side: "R",
             title: "Urban Fellowship Award",
             text: `
                 <b>Indian Institute for Human Settlements (IIHS)</b><br>
@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [28.5402, 77.1662],
-            cc: "in", label: "UGC JRF / SRF", year: "2021–25", side: "R",
+            cc: "in", label: "JNU, New Delhi", year: "", side: "R",
             title: "UGC Junior and Senior Research Fellowship",
             text: `
                 <b>Government of India</b><br>
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [50.7794, 6.0659],
-            cc: "de", label: "IGCS Fellowship, RWTH Aachen", year: "2024", side: "L",
+            cc: "de", label: "RWTH Aachen University", year: "", side: "L",
             title: "IGCS Fellowship – Regenerative Urban Futures",
             text: `
                 <b>RWTH Aachen University</b><br>
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [52.0054, 4.3696],
-            cc: "nl", label: "Just City, TU Delft", year: "2024", side: "L",
+            cc: "nl", label: "TU Delft", year: "", side: "L",
             title: "Planning and Design for the Just City",
             text: `
                 <b>TU Delft</b><br>
@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [48.2131, 16.3606],
-            cc: "at", label: "Financialisation workshop, Vienna", year: "2025", side: "T",
+            cc: "at", label: "University of Vienna", year: "", side: "T",
             title: "Urban Space in Tension Between Financialisation and the Right to the City",
             text: `
                 <b>Vienna Doctoral School of Social Sciences</b><br>
@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [52.3645, 4.9120],
-            cc: "nl", label: "Complexity School, Amsterdam", year: "2026", side: "L",
+            cc: "nl", label: "University of Amsterdam", year: "", side: "L",
             title: "Amsterdam Complexity School on Climate Change",
             text: `
                 <b>University of Amsterdam</b><br>
@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [52.0848, 5.1700],
-            cc: "nl", label: "Futuring Summer School, Utrecht", year: "2026", side: "L",
+            cc: "nl", label: "Utrecht University", year: "", side: "L",
             title: "Futuring for Sustainability",
             text: `
                 <b>Urban Futures Studio, Utrecht University</b><br>
@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [50.9305, 5.3375],
-            cc: "be", label: "Reworlding School, Hasselt", year: "2026", side: "L",
+            cc: "be", label: "Hasselt University", year: "", side: "L",
             title: "Reworlding Spring School",
             text: `
                 <b>Hasselt University</b><br>
@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [48.8543, 2.3285],
-            cc: "fr", label: "Inequality Symposium, Sciences Po", year: "2026", side: "L",
+            cc: "fr", label: "Sciences Po", year: "", side: "L",
             title: "Inequality and the Environment Symposium",
             text: `
                 <b>Sciences Po</b><br>
@@ -143,8 +143,8 @@ document.addEventListener("DOMContentLoaded", function () {
     fellowships.forEach(function (f, i) {
         const dot = L.divIcon({
             className: "",
-            html: '<div style="width:6px;height:6px;border-radius:50%;background:#e8703a;border:1px solid #222;"></div>',
-            iconSize: [8, 8], iconAnchor: [4, 4]
+            html: '<div style="width:14px;height:14px;border-radius:50%;background:#e8703a;border:1px solid #222;color:#111;font:bold 8px/14px sans-serif;text-align:center;">' + (i + 1) + '</div>',
+            iconSize: [16, 16], iconAnchor: [8, 8]
         });
         const marker = L.marker(f.coords, {icon: dot}).addTo(map)
             .bindPopup('<div style="max-width:320px;"><h3 style="margin-top:0;margin-bottom:8px;">' + (i + 1) + ". " + f.title + "</h3>" + f.text + "</div>");
@@ -152,16 +152,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const label = document.createElement("div");
         label.style.cssText = "position:absolute;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:5px;" +
-            "color:#111;border-bottom:1.5px solid #222;padding:0 3px 1px;font:bold 10px/15px 'Courier New',Courier,monospace;" +
+            "color:#111;border-bottom:1.5px solid #222;padding:0 3px 1px;font:bold 10.5px/15px 'Courier New',Courier,monospace;" +
             "white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;";
         label.innerHTML = '<img src="https://flagcdn.com/w40/' + f.cc + '.png" alt="' + f.cc + '" style="width:18px;height:12px;object-fit:cover;border:1px solid #888;">' +
-            "<b>" + (i + 1) + "</b><span>" + f.label + ", " + f.year + "</span>";
+            "<span>" + f.label + "</span>";
         label.addEventListener("click", function () { marker.openPopup(); });
         overlay.appendChild(label);
 
         const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
         line.setAttribute("stroke", "#222");
         line.setAttribute("stroke-width", "1");
+        line.setAttribute("stroke-dasharray", "4 3");
         line.setAttribute("stroke-opacity", "1");
         svg.appendChild(line);
 
