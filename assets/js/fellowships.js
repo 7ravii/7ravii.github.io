@@ -1,23 +1,20 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     const mapContainer = document.getElementById("fellowship-map");
-
     if (!mapContainer) return;
 
-    const map = L.map("fellowship-map");
+    const map = L.map("fellowship-map", {zoomSnap: 0.25});
 
-    L.tileLayer(
-        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {
-            attribution: "&copy; OpenStreetMap contributors",
-            noWrap: true
-        }
-    ).addTo(map);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+        noWrap: true
+    }).addTo(map);
 
     const fellowships = [
 
         {
-            coords: [12.9716, 77.5946],
+            coords: [13.0056, 77.5809],
+            cc: "in", label: "Urban Fellowship, IIHS", year: "2018–19", side: "L",
             title: "Urban Fellowship Award",
             text: `
                 <b>Indian Institute for Human Settlements (IIHS)</b><br>
@@ -28,7 +25,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [28.6139, 77.2090],
+            coords: [28.5402, 77.1662],
+            cc: "in", label: "UGC JRF / SRF", year: "2021–25", side: "R",
             title: "UGC Junior and Senior Research Fellowship",
             text: `
                 <b>Government of India</b><br>
@@ -39,7 +37,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [50.35, 6.9],
+            coords: [50.7794, 6.0659],
+            cc: "de", label: "IGCS Fellowship, RWTH Aachen", year: "2024", side: "L",
             title: "IGCS Fellowship – Regenerative Urban Futures",
             text: `
                 <b>RWTH Aachen University</b><br>
@@ -51,7 +50,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [51.6, 3.7],
+            coords: [52.0054, 4.3696],
+            cc: "nl", label: "Just City, TU Delft", year: "2024", side: "L",
             title: "Planning and Design for the Just City",
             text: `
                 <b>TU Delft</b><br>
@@ -63,7 +63,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [48.2082, 16.3738],
+            coords: [48.2131, 16.3606],
+            cc: "at", label: "Financialisation workshop, Vienna", year: "2025", side: "R",
             title: "Urban Space in Tension Between Financialisation and the Right to the City",
             text: `
                 <b>Vienna Doctoral School of Social Sciences</b><br>
@@ -75,7 +76,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [53.0, 4.6],
+            coords: [52.3645, 4.9120],
+            cc: "nl", label: "Complexity School, Amsterdam", year: "2026", side: "L",
             title: "Amsterdam Complexity School on Climate Change",
             text: `
                 <b>University of Amsterdam</b><br>
@@ -87,7 +89,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [52.35, 6.2],
+            coords: [52.0848, 5.1700],
+            cc: "nl", label: "Futuring Summer School, Utrecht", year: "2026", side: "L",
             title: "Futuring for Sustainability",
             text: `
                 <b>Urban Futures Studio, Utrecht University</b><br>
@@ -99,7 +102,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [50.75, 5.1],
+            coords: [50.9305, 5.3375],
+            cc: "be", label: "Reworlding School, Hasselt", year: "2026", side: "L",
             title: "Reworlding Spring School",
             text: `
                 <b>Hasselt University</b><br>
@@ -110,7 +114,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [48.8554, 2.0],
+            coords: [48.8543, 2.3285],
+            cc: "fr", label: "Inequality Symposium, Sciences Po", year: "2026", side: "L",
             title: "Inequality and the Environment Symposium",
             text: `
                 <b>Sciences Po</b><br>
@@ -123,61 +128,83 @@ document.addEventListener("DOMContentLoaded", function () {
 
     ];
 
+    // overlay for callout labels and leader lines
+    const pane = map.getContainer();
+    const overlay = document.createElement("div");
+    overlay.style.cssText = "position:absolute;inset:0;pointer-events:none;z-index:800;";
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("style", "position:absolute;inset:0;width:100%;height:100%;");
+    overlay.appendChild(svg);
+    pane.appendChild(overlay);
+
     const group = new L.featureGroup();
+    const items = [];
 
-    fellowships.forEach(function (f, index) {
-
-        const numberedIcon = L.divIcon({
+    fellowships.forEach(function (f, i) {
+        const dot = L.divIcon({
             className: "",
-            html: `
-                <div style="
-                    background:#3949ab;
-                    color:white;
-                    width:20px;
-                    height:20px;
-                    border-radius:50%;
-                    line-height:20px;
-                    text-align:center;
-                    font-weight:bold;
-                    font-size:11px;
-                    border:2px solid white;box-sizing:content-box;
-                    box-shadow:0 2px 6px rgba(0,0,0,0.4);
-                ">
-                    ${index + 1}
-                </div>
-            `,
-            iconSize: [24, 24],
-            iconAnchor: [12, 12]
+            html: '<div style="width:5px;height:5px;border-radius:50%;background:#3949ab;border:1px solid #fff;box-shadow:0 0 2px rgba(0,0,0,.6);"></div>',
+            iconSize: [7, 7], iconAnchor: [3.5, 3.5]
         });
-
-        const marker = L.marker(f.coords, {
-            icon: numberedIcon
-        })
-        .addTo(map)
-        .bindPopup(`
-            <div style="max-width:320px;">
-                <h3 style="margin-top:0; margin-bottom:8px;">
-                    ${index + 1}. ${f.title}
-                </h3>
-                ${f.text}
-            </div>
-        `);
-
+        const marker = L.marker(f.coords, {icon: dot}).addTo(map)
+            .bindPopup('<div style="max-width:320px;"><h3 style="margin-top:0;margin-bottom:8px;">' + (i + 1) + ". " + f.title + "</h3>" + f.text + "</div>");
         group.addLayer(marker);
 
+        const label = document.createElement("div");
+        label.style.cssText = "position:absolute;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:5px;" +
+            "background:#fff;color:#222;border:1px solid #3949ab;border-radius:4px;padding:1px 6px;font:10.5px/16px sans-serif;" +
+            "white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25);";
+        label.innerHTML = '<img src="https://flagcdn.com/w40/' + f.cc + '.png" alt="' + f.cc + '" style="width:18px;height:12px;object-fit:cover;border:1px solid #ccc;">' +
+            "<b>" + (i + 1) + "</b><span>" + f.label + ", " + f.year + "</span>";
+        label.addEventListener("click", function () { marker.openPopup(); });
+        overlay.appendChild(label);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("stroke", "#3949ab");
+        line.setAttribute("stroke-width", "0.8");
+        line.setAttribute("stroke-opacity", "0.55");
+        svg.appendChild(line);
+
+        items.push({f: f, label: label, line: line});
     });
 
-    const tight = group.getBounds().pad(0.08);
-    const centerView = () => map.fitBounds(tight);
-    centerView();
+    function layout() {
+        const size = map.getSize();
+        ["L", "R"].forEach(function (side) {
+            const col = items.filter(function (it) { return it.f.side === side; });
+            col.forEach(function (it) { it.pt = map.latLngToContainerPoint(it.f.coords); });
+            col.sort(function (a, b) { return a.pt.y - b.pt.y; });
+            const gap = 24;
+            const total = col.length * gap;
+            const mid = col.reduce(function (t, it) { return t + it.pt.y; }, 0) / col.length;
+            let y0 = Math.max(10, Math.min(size.y - total - 10, mid - total / 2));
+            col.forEach(function (it, k) {
+                const y = y0 + k * gap;
+                const w = it.label.offsetWidth;
+                const x = side === "L" ? 10 : size.x - w - 10;
+                it.label.style.left = x + "px";
+                it.label.style.top = y + "px";
+                const ax = side === "L" ? x + w : x;
+                it.line.setAttribute("x1", ax);
+                it.line.setAttribute("y1", y + 9);
+                it.line.setAttribute("x2", it.pt.x);
+                it.line.setAttribute("y2", it.pt.y);
+            });
+        });
+    }
+
+    const tight = group.getBounds().pad(0.05);
+    const worldView = function () { map.fitBounds(tight); };
+    worldView();
     map.setMinZoom(map.getZoom());
     map.setMaxBounds(tight.pad(0.15));
+    map.on("move zoom resize", layout);
+    layout();
 
-    // View switcher so the crowded European markers can be inspected
     const views = {
-        "World": centerView,
-        "Europe": () => map.setView([50.5, 7], 6),
-        "India": () => map.setView([21, 78], 5)
+        "World": worldView,
+        "Europe": function () { map.setView([50.5, 7], 6); },
+        "India": function () { map.setView([21, 78], 5); }
     };
     const ctrl = L.control({position: "topright"});
     ctrl.onAdd = function () {
@@ -187,14 +214,10 @@ document.addEventListener("DOMContentLoaded", function () {
             a.href = "#";
             a.textContent = name;
             a.style.cssText = "width:auto;padding:0 10px;background:#fff;color:#333;";
-            L.DomEvent.on(a, "click", function (e) {
-                L.DomEvent.preventDefault(e);
-                views[name]();
-            });
+            L.DomEvent.on(a, "click", function (e) { L.DomEvent.preventDefault(e); views[name](); });
         });
         L.DomEvent.disableClickPropagation(div);
         return div;
     };
     ctrl.addTo(map);
-
 });
