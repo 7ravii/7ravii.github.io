@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [48.2131, 16.3606],
-            cc: "at", label: "Financialisation workshop, Vienna", year: "2025", side: "R",
+            cc: "at", label: "Financialisation workshop, Vienna", year: "2025", side: "T",
             title: "Urban Space in Tension Between Financialisation and the Right to the City",
             text: `
                 <b>Vienna Doctoral School of Social Sciences</b><br>
@@ -143,8 +143,8 @@ document.addEventListener("DOMContentLoaded", function () {
     fellowships.forEach(function (f, i) {
         const dot = L.divIcon({
             className: "",
-            html: '<div style="width:5px;height:5px;border-radius:50%;background:#3949ab;border:1px solid #fff;box-shadow:0 0 2px rgba(0,0,0,.6);"></div>',
-            iconSize: [7, 7], iconAnchor: [3.5, 3.5]
+            html: '<div style="width:6px;height:6px;border-radius:50%;background:#3949ab;border:1px solid #fff;box-shadow:0 0 2px rgba(0,0,0,.6);"></div>',
+            iconSize: [8, 8], iconAnchor: [4, 4]
         });
         const marker = L.marker(f.coords, {icon: dot}).addTo(map)
             .bindPopup('<div style="max-width:320px;"><h3 style="margin-top:0;margin-bottom:8px;">' + (i + 1) + ". " + f.title + "</h3>" + f.text + "</div>");
@@ -171,36 +171,45 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function layout() {
         const size = map.getSize();
+        items.forEach(function (it) {
+            it.pt = map.latLngToContainerPoint(it.f.coords);
+            it.vis = it.pt.x > 0 && it.pt.y > 0 && it.pt.x < size.x && it.pt.y < size.y;
+            it.label.style.display = it.vis ? "flex" : "none";
+            it.line.style.display = it.vis ? "" : "none";
+        });
         ["L", "R"].forEach(function (side) {
-            items.forEach(function (it) {
-                it.pt = map.latLngToContainerPoint(it.f.coords);
-                it.vis = it.pt.x > 0 && it.pt.y > 0 && it.pt.x < size.x && it.pt.y < size.y;
-                it.label.style.display = it.vis ? "flex" : "none";
-                it.line.style.display = it.vis ? "" : "none";
-            });
             const col = items.filter(function (it) { return it.f.side === side && it.vis; });
             if (!col.length) return;
             col.sort(function (a, b) { return a.pt.y - b.pt.y; });
-            const gap = 24;
-            const total = col.length * gap;
+            const gap = 25, total = col.length * gap;
             const mid = col.reduce(function (t, it) { return t + it.pt.y; }, 0) / col.length;
-            let y0 = Math.max(10, Math.min(size.y - total - 10, mid - total / 2));
+            const y0 = Math.max(10, Math.min(size.y - total - 10, mid - total / 2));
             col.forEach(function (it, k) {
-                const y = y0 + k * gap;
-                const w = it.label.offsetWidth;
+                const y = y0 + k * gap, w = it.label.offsetWidth;
                 const x = side === "L" ? 10 : size.x - w - 10;
                 it.label.style.left = x + "px";
                 it.label.style.top = y + "px";
-                const ax = side === "L" ? x + w : x;
-                it.line.setAttribute("x1", ax);
-                it.line.setAttribute("y1", y + 9);
-                it.line.setAttribute("x2", it.pt.x);
-                it.line.setAttribute("y2", it.pt.y);
+                setLine(it, side === "L" ? x + w : x, y + 9);
             });
+        });
+        items.filter(function (it) { return it.f.side === "T" && it.vis; }).forEach(function (it) {
+            const w = it.label.offsetWidth;
+            const x = Math.max(10, Math.min(size.x - w - 10, it.pt.x - w / 2));
+            const y = Math.max(10, it.pt.y - 110);
+            it.label.style.left = x + "px";
+            it.label.style.top = y + "px";
+            setLine(it, x + w / 2, y + 19);
         });
     }
 
-    const pad = {paddingTopLeft: [270, 30], paddingBottomRight: [230, 30]};
+    function setLine(it, x1, y1) {
+        it.line.setAttribute("x1", x1);
+        it.line.setAttribute("y1", y1);
+        it.line.setAttribute("x2", it.pt.x);
+        it.line.setAttribute("y2", it.pt.y);
+    }
+
+    const pad = {paddingTopLeft: [340, 70], paddingBottomRight: [260, 30]};
     const worldBounds = group.getBounds();
     const worldView = function () { map.fitBounds(worldBounds, pad); };
     worldView();
