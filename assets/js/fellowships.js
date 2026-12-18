@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [50.7794, 6.0659],
-            cc: "de", label: "RWTH Aachen University", year: "", side: "L",
+            cc: "de", label: "RWTH Aachen University", year: "", side: "E",
             title: "IGCS Fellowship – Regenerative Urban Futures",
             text: `
                 <b>RWTH Aachen University</b><br>
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [52.0054, 4.3696],
-            cc: "nl", label: "TU Delft", year: "", side: "L",
+            cc: "nl", label: "TU Delft", year: "", side: "E",
             title: "Planning and Design for the Just City",
             text: `
                 <b>TU Delft</b><br>
@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [48.2131, 16.3606],
-            cc: "at", label: "University of Vienna", year: "", side: "T",
+            cc: "at", label: "University of Vienna", year: "", side: "E",
             title: "Urban Space in Tension Between Financialisation and the Right to the City",
             text: `
                 <b>Vienna Doctoral School of Social Sciences</b><br>
@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [52.3645, 4.9120],
-            cc: "nl", label: "University of Amsterdam", year: "", side: "L",
+            cc: "nl", label: "University of Amsterdam", year: "", side: "E",
             title: "Amsterdam Complexity School on Climate Change",
             text: `
                 <b>University of Amsterdam</b><br>
@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [52.0848, 5.1700],
-            cc: "nl", label: "Utrecht University", year: "", side: "L",
+            cc: "nl", label: "Utrecht University", year: "", side: "E",
             title: "Futuring for Sustainability",
             text: `
                 <b>Urban Futures Studio, Utrecht University</b><br>
@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [50.9305, 5.3375],
-            cc: "be", label: "Hasselt University", year: "", side: "L",
+            cc: "be", label: "Hasselt University", year: "", side: "E",
             title: "Reworlding Spring School",
             text: `
                 <b>Hasselt University</b><br>
@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [48.8543, 2.3285],
-            cc: "fr", label: "Sciences Po", year: "", side: "L",
+            cc: "fr", label: "Sciences Po", year: "", side: "E",
             title: "Inequality and the Environment Symposium",
             text: `
                 <b>Sciences Po</b><br>
@@ -166,6 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
         line.setAttribute("stroke-opacity", "1");
         svg.appendChild(line);
 
+        f.num = i + 1;
         items.push({f: f, label: label, line: line});
     });
 
@@ -192,6 +193,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 setLine(it, side === "L" ? x + w : x, y + it.label.offsetHeight);
             });
         });
+        layoutEurope(size);
         items.filter(function (it) { return it.f.side === "T" && it.vis; }).forEach(function (it) {
             const w = it.label.offsetWidth;
             const x = Math.max(10, Math.min(size.x - w - 10, it.pt.x - w / 2));
@@ -202,6 +204,37 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // where each European label sits around the cluster: [dx, dy, direction]
+    const around = {
+        6: [-30, -100, "L"], 7: [30, -100, "R"],
+        4: [-70, -62, "L"], 8: [70, -62, "R"],
+        5: [95, -24, "R"],
+        9: [-70, 28, "L"], 3: [70, 28, "R"]
+    };
+
+    function layoutEurope(size) {
+        const eu = items.filter(function (it) { return it.f.side === "E" && it.vis; });
+        if (!eu.length) return;
+        const core = eu.filter(function (it) { return it.f.num !== 5; });
+        const base = core.length ? core : eu;
+        const cx = base.reduce(function (t, it) { return t + it.pt.x; }, 0) / base.length;
+        const cy = base.reduce(function (t, it) { return t + it.pt.y; }, 0) / base.length;
+        const r = Math.max.apply(null, base.map(function (it) { return Math.hypot(it.pt.x - cx, it.pt.y - cy); }));
+        eu.forEach(function (it) {
+            const o = around[it.f.num];
+            const sx = o[0] < 0 ? -1 : 1, sy = o[1] < 0 ? -1 : 1;
+            const h = it.label.offsetHeight, w = it.label.offsetWidth;
+            const ax = cx + o[0] + sx * r * 0.9;
+            const ay = cy + o[1] + sy * r * 0.6;
+            let x = o[2] === "L" ? ax - w : ax;
+            x = Math.max(10, Math.min(size.x - w - 10, x));
+            const y = Math.max(10, Math.min(size.y - h - 10, ay - h));
+            it.label.style.left = x + "px";
+            it.label.style.top = y + "px";
+            setLine(it, o[2] === "L" ? x + w : x, y + h);
+        });
+    }
+
     function setLine(it, x1, y1) {
         it.line.setAttribute("x1", x1);
         it.line.setAttribute("y1", y1);
@@ -209,7 +242,7 @@ document.addEventListener("DOMContentLoaded", function () {
         it.line.setAttribute("y2", it.pt.y);
     }
 
-    const pad = {paddingTopLeft: [340, 70], paddingBottomRight: [260, 30]};
+    const pad = {paddingTopLeft: [210, 150], paddingBottomRight: [200, 30]};
     const worldBounds = group.getBounds();
     const worldView = function () { map.fitBounds(worldBounds, pad); };
     worldView();
