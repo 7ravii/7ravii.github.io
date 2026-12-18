@@ -9,7 +9,8 @@ document.addEventListener("DOMContentLoaded", function () {
     L.tileLayer(
         "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
         {
-            attribution: "&copy; OpenStreetMap contributors"
+            attribution: "&copy; OpenStreetMap contributors",
+            noWrap: true
         }
     ).addTo(map);
 
@@ -166,8 +167,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    const centerView = () => map.setView([36, 42], 3);
+    const tight = group.getBounds().pad(0.08);
+    const centerView = () => map.fitBounds(tight);
     centerView();
+    map.setMinZoom(map.getZoom());
+    map.setMaxBounds(tight.pad(0.15));
 
     // View switcher so the crowded European markers can be inspected
     const views = {
