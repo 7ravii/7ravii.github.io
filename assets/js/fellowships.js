@@ -250,8 +250,11 @@ document.addEventListener("DOMContentLoaded", function () {
     function setLine(it, x1, y1) {
         it.line.setAttribute("x1", x1);
         it.line.setAttribute("y1", y1);
-        it.line.setAttribute("x2", it.pt.x);
-        it.line.setAttribute("y2", it.pt.y);
+        // stop at the rim of the numbered dot instead of its centre
+        const dx = it.pt.x - x1, dy = it.pt.y - y1, d = Math.hypot(dx, dy) || 1;
+        const rim = Math.min(8, d);
+        it.line.setAttribute("x2", it.pt.x - dx / d * rim);
+        it.line.setAttribute("y2", it.pt.y - dy / d * rim);
     }
 
     const pad = {paddingTopLeft: [210, 150], paddingBottomRight: [50, 30]};
