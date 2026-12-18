@@ -28,11 +28,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [28.6139, 77.2090],
-            title: "UGC Senior Research Fellowship",
+            title: "UGC Junior and Senior Research Fellowship",
             text: `
                 <b>Government of India</b><br>
                 New Delhi, India<br>
-                2021–Present<br><br>
+                2021–2025<br><br>
                 Doctoral research on spatial justice and urban green infrastructure.
             `
         },
@@ -105,6 +105,18 @@ document.addEventListener("DOMContentLoaded", function () {
                 Hasselt, Belgium<br>
                 2026<br><br>
                 Institutions, governance and socio-environmental transitions.
+            `
+        },
+
+        {
+            coords: [48.8554, 2.3290],
+            title: "Inequality and the Environment Symposium",
+            text: `
+                <b>Sciences Po</b><br>
+                Paris, France<br>
+                2026<br>
+                Travel and Accommodation Grant (€1,150)<br><br>
+                Environmental inequality, measurement and policy incidence.
             `
         }
 
