@@ -133,21 +133,21 @@ document.addEventListener("DOMContentLoaded", function () {
                 <div style="
                     background:#3949ab;
                     color:white;
-                    width:34px;
-                    height:34px;
+                    width:20px;
+                    height:20px;
                     border-radius:50%;
-                    line-height:34px;
+                    line-height:20px;
                     text-align:center;
                     font-weight:bold;
-                    font-size:14px;
-                    border:2px solid white;
+                    font-size:11px;
+                    border:2px solid white;box-sizing:content-box;
                     box-shadow:0 2px 6px rgba(0,0,0,0.4);
                 ">
                     ${index + 1}
                 </div>
             `,
-            iconSize: [34, 34],
-            iconAnchor: [17, 17]
+            iconSize: [24, 24],
+            iconAnchor: [12, 12]
         });
 
         const marker = L.marker(f.coords, {
