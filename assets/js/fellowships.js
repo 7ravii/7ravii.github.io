@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [50.7753, 6.0839],
+            coords: [50.35, 6.9],
             title: "IGCS Fellowship – Regenerative Urban Futures",
             text: `
                 <b>RWTH Aachen University</b><br>
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [52.0116, 4.3571],
+            coords: [51.6, 3.7],
             title: "Planning and Design for the Just City",
             text: `
                 <b>TU Delft</b><br>
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [52.3676, 4.9041],
+            coords: [53.0, 4.6],
             title: "Amsterdam Complexity School on Climate Change",
             text: `
                 <b>University of Amsterdam</b><br>
@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [52.0907, 5.1214],
+            coords: [52.35, 6.2],
             title: "Futuring for Sustainability",
             text: `
                 <b>Urban Futures Studio, Utrecht University</b><br>
@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [50.9311, 5.3378],
+            coords: [50.75, 5.1],
             title: "Reworlding Spring School",
             text: `
                 <b>Hasselt University</b><br>
@@ -109,7 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         {
-            coords: [48.8554, 2.3290],
+            coords: [48.8554, 2.0],
             title: "Inequality and the Environment Symposium",
             text: `
                 <b>Sciences Po</b><br>
@@ -166,6 +166,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    map.fitBounds(group.getBounds().pad(0.35));
+    const centerView = () => map.setView([36, 42], 3);
+    centerView();
+
+    // View switcher so the crowded European markers can be inspected
+    const views = {
+        "World": centerView,
+        "Europe": () => map.setView([50.5, 7], 6),
+        "India": () => map.setView([21, 78], 5)
+    };
+    const ctrl = L.control({position: "topright"});
+    ctrl.onAdd = function () {
+        const div = L.DomUtil.create("div", "leaflet-bar");
+        Object.keys(views).forEach(function (name) {
+            const a = L.DomUtil.create("a", "", div);
+            a.href = "#";
+            a.textContent = name;
+            a.style.cssText = "width:auto;padding:0 10px;background:#fff;color:#333;";
+            L.DomEvent.on(a, "click", function (e) {
+                L.DomEvent.preventDefault(e);
+                views[name]();
+            });
+        });
+        L.DomEvent.disableClickPropagation(div);
+        return div;
+    };
+    ctrl.addTo(map);
 
 });
