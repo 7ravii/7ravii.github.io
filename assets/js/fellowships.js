@@ -131,11 +131,15 @@ document.addEventListener("DOMContentLoaded", function () {
     // overlay for callout labels and leader lines
     const pane = map.getContainer();
     const overlay = document.createElement("div");
-    overlay.style.cssText = "position:absolute;inset:0;pointer-events:none;z-index:800;";
+    overlay.style.cssText = "position:absolute;inset:0;pointer-events:none;z-index:650;";
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("style", "position:absolute;inset:0;width:100%;height:100%;");
     overlay.appendChild(svg);
     pane.appendChild(overlay);
+
+    // fade the callouts while a details popup is open so they never sit on top of it
+    map.on("popupopen", function () { overlay.style.visibility = "hidden"; });
+    map.on("popupclose", function () { overlay.style.visibility = "visible"; });
 
     const group = new L.featureGroup();
     const items = [];
@@ -156,7 +160,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;";
         label.innerHTML = '<img src="https://flagcdn.com/w40/' + f.cc + '.png" alt="' + f.cc + '" style="width:18px;height:12px;object-fit:cover;border:1px solid #888;">' +
             "<span>" + f.label + "</span>";
-        label.addEventListener("click", function () { marker.openPopup(); });
+        label.addEventListener("click", function (e) { e.stopPropagation(); marker.openPopup(); });
         overlay.appendChild(label);
 
         const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
@@ -209,7 +213,7 @@ document.addEventListener("DOMContentLoaded", function () {
         6: [-30, -100, "L"], 7: [30, -100, "R"],
         4: [-70, -62, "L"], 8: [70, -62, "R"],
         5: [95, -24, "R"],
-        9: [-70, 28, "L"], 3: [70, 28, "R"]
+        9: [-70, 28, "L"], 3: [15, 80, "R"]
     };
 
     function layoutEurope(size) {
