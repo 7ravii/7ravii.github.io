@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
     fellowships.forEach(function (f, i) {
         const dot = L.divIcon({
             className: "",
-            html: '<div style="width:6px;height:6px;border-radius:50%;background:#3949ab;border:1px solid #fff;box-shadow:0 0 2px rgba(0,0,0,.6);"></div>',
+            html: '<div style="width:6px;height:6px;border-radius:50%;background:#e8703a;border:1px solid #222;"></div>',
             iconSize: [8, 8], iconAnchor: [4, 4]
         });
         const marker = L.marker(f.coords, {icon: dot}).addTo(map)
@@ -152,18 +152,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const label = document.createElement("div");
         label.style.cssText = "position:absolute;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:5px;" +
-            "background:#fff;color:#222;border:1px solid #3949ab;border-radius:4px;padding:1px 6px;font:10.5px/16px sans-serif;" +
-            "white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25);";
-        label.innerHTML = '<img src="https://flagcdn.com/w40/' + f.cc + '.png" alt="' + f.cc + '" style="width:18px;height:12px;object-fit:cover;border:1px solid #ccc;">' +
+            "color:#111;border-bottom:1.5px solid #222;padding:0 3px 1px;font:bold 10px/15px 'Courier New',Courier,monospace;" +
+            "white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;";
+        label.innerHTML = '<img src="https://flagcdn.com/w40/' + f.cc + '.png" alt="' + f.cc + '" style="width:18px;height:12px;object-fit:cover;border:1px solid #888;">' +
             "<b>" + (i + 1) + "</b><span>" + f.label + ", " + f.year + "</span>";
         label.addEventListener("click", function () { marker.openPopup(); });
         overlay.appendChild(label);
 
         const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("stroke", "#3949ab");
-        line.setAttribute("stroke-width", "0.8");
-        line.setAttribute("stroke-opacity", "0.7");
-        line.setAttribute("stroke-dasharray", "4 3");
+        line.setAttribute("stroke", "#222");
+        line.setAttribute("stroke-width", "1");
+        line.setAttribute("stroke-opacity", "1");
         svg.appendChild(line);
 
         items.push({f: f, label: label, line: line});
@@ -189,7 +188,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const x = side === "L" ? 10 : size.x - w - 10;
                 it.label.style.left = x + "px";
                 it.label.style.top = y + "px";
-                setLine(it, side === "L" ? x + w : x, y + 9);
+                setLine(it, side === "L" ? x + w : x, y + it.label.offsetHeight);
             });
         });
         items.filter(function (it) { return it.f.side === "T" && it.vis; }).forEach(function (it) {
@@ -198,7 +197,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const y = Math.max(10, it.pt.y - 110);
             it.label.style.left = x + "px";
             it.label.style.top = y + "px";
-            setLine(it, x + w / 2, y + 19);
+            setLine(it, it.pt.x < x + w / 2 ? x : x + w, y + it.label.offsetHeight);
         });
     }
 
