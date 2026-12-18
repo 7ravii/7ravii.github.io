@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [13.0056, 77.5809],
-            cc: "in", label: "Urban Fellowship, IIHS", year: "2018–19", side: "L",
+            cc: "in", label: "Urban Fellowship, IIHS", year: "2018–19", side: "R",
             title: "Urban Fellowship Award",
             text: `
                 <b>Indian Institute for Human Settlements (IIHS)</b><br>
@@ -162,7 +162,8 @@ document.addEventListener("DOMContentLoaded", function () {
         const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
         line.setAttribute("stroke", "#3949ab");
         line.setAttribute("stroke-width", "0.8");
-        line.setAttribute("stroke-opacity", "0.55");
+        line.setAttribute("stroke-opacity", "0.7");
+        line.setAttribute("stroke-dasharray", "4 3");
         svg.appendChild(line);
 
         items.push({f: f, label: label, line: line});
@@ -171,8 +172,14 @@ document.addEventListener("DOMContentLoaded", function () {
     function layout() {
         const size = map.getSize();
         ["L", "R"].forEach(function (side) {
-            const col = items.filter(function (it) { return it.f.side === side; });
-            col.forEach(function (it) { it.pt = map.latLngToContainerPoint(it.f.coords); });
+            items.forEach(function (it) {
+                it.pt = map.latLngToContainerPoint(it.f.coords);
+                it.vis = it.pt.x > 0 && it.pt.y > 0 && it.pt.x < size.x && it.pt.y < size.y;
+                it.label.style.display = it.vis ? "flex" : "none";
+                it.line.style.display = it.vis ? "" : "none";
+            });
+            const col = items.filter(function (it) { return it.f.side === side && it.vis; });
+            if (!col.length) return;
             col.sort(function (a, b) { return a.pt.y - b.pt.y; });
             const gap = 24;
             const total = col.length * gap;
@@ -193,18 +200,19 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    const tight = group.getBounds().pad(0.05);
-    const worldView = function () { map.fitBounds(tight); };
+    const pad = {paddingTopLeft: [270, 30], paddingBottomRight: [230, 30]};
+    const worldBounds = group.getBounds();
+    const worldView = function () { map.fitBounds(worldBounds, pad); };
     worldView();
     map.setMinZoom(map.getZoom());
-    map.setMaxBounds(tight.pad(0.15));
+    map.setMaxBounds(map.getBounds().pad(0.05));
     map.on("move zoom resize", layout);
     layout();
 
     const views = {
         "World": worldView,
-        "Europe": function () { map.setView([50.5, 7], 6); },
-        "India": function () { map.setView([21, 78], 5); }
+        "Europe": function () { map.fitBounds([[47.8, 1.5], [53.0, 17]], pad); },
+        "India": function () { map.fitBounds([[12, 76], [29.5, 78.5]], pad); }
     };
     const ctrl = L.control({position: "topright"});
     ctrl.onAdd = function () {
