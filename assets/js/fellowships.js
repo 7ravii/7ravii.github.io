@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [13.0056, 77.5809],
-            cc: "in", label: "IIHS, Bangalore", year: "", side: "R",
+            cc: "in", label: "IIHS, Bangalore", year: "", side: "I",
             title: "Urban Fellowship Award",
             text: `
                 <b>Indian Institute for Human Settlements (IIHS)</b><br>
@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         {
             coords: [28.5402, 77.1662],
-            cc: "in", label: "JNU, New Delhi", year: "", side: "R",
+            cc: "in", label: "JNU, New Delhi", year: "", side: "I",
             title: "UGC Junior and Senior Research Fellowship",
             text: `
                 <b>Government of India</b><br>
@@ -198,6 +198,14 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         });
         layoutEurope(size);
+        items.filter(function (it) { return it.f.side === "I" && it.vis; }).forEach(function (it) {
+            const w = it.label.offsetWidth, h = it.label.offsetHeight;
+            const x = Math.max(10, it.pt.x - 55 - w);
+            const y = Math.max(10, it.pt.y - h - 8);
+            it.label.style.left = x + "px";
+            it.label.style.top = y + "px";
+            setLine(it, x + w, y + h);
+        });
         items.filter(function (it) { return it.f.side === "T" && it.vis; }).forEach(function (it) {
             const w = it.label.offsetWidth;
             const x = Math.max(10, Math.min(size.x - w - 10, it.pt.x - w / 2));
@@ -246,7 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
         it.line.setAttribute("y2", it.pt.y);
     }
 
-    const pad = {paddingTopLeft: [210, 150], paddingBottomRight: [200, 30]};
+    const pad = {paddingTopLeft: [210, 150], paddingBottomRight: [50, 30]};
     const worldBounds = group.getBounds();
     const worldView = function () { map.fitBounds(worldBounds, pad); };
     worldView();
