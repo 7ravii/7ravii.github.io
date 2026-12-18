@@ -20,7 +20,7 @@
 
 ## Conference Presentations
 
-**Singh, R.** (2026). Who Gets to Stay Cool? Spatial Inequality in Urban Heat Mitigation across Delhi. *LivedHeat Symposium 2026*, IIT Delhi and TU Delft, New Delhi, May 14–15.
+**Singh, R.** (2026). Who Gets to Stay Cool? Extreme Heat and Social Inequality in Delhi's Urban Microclimates. *Inequality and the Environment Symposium*, Centre for Research on Social Inequalities, Sciences Po, Paris, December 7.
 
 **Singh, R.** (2023). Assessment of Socio-economic Embeddedness of Urban Green Spaces in Delhi. *Spatial Planning in Practice International Conference*, TU Delft, Netherlands.
 
